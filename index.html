@@ -72,11 +72,14 @@
     .menu-button { display: none; border: 0; background: none; color: var(--ink); padding: 10px; min-width: 44px; min-height: 44px; }
     .menu-button span { display: block; width: 21px; height: 1.5px; margin: 5px auto; background: currentColor; }
     .nav-tools { display: flex; align-items: center; gap: 6px; }
-    .theme-controls { display: flex; border: 1px solid var(--line); border-radius: 7px; }
+    .theme-picker { position: relative; }
+    .theme-picker summary { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 7px; list-style: none; cursor: pointer; }
+    .theme-picker summary::-webkit-details-marker { display: none; }
+    .theme-controls { position: absolute; top: 50px; right: 0; display: flex; flex-direction: column; padding: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; box-shadow: 0 8px 20px rgba(0,0,0,.12); }
     .theme-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
     .theme-controls button:hover { color: var(--ink); }
     .theme-controls button[aria-pressed="true"] { background: var(--surface); color: var(--ink); }
-    .theme-controls svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .theme-picker svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .button {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px;
       padding: 11px 18px; border: 1px solid var(--ink); border-radius: 7px; text-decoration: none;
@@ -287,11 +290,14 @@
         <a class="button dark" href="#kontakt">Kontakt <span class="button-arrow">↗</span></a>
       </div>
       <div class="nav-tools">
+        <details class="theme-picker" id="theme-picker">
+        <summary aria-label="Farbschema wählen: System" title="Farbschema: System"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></summary>
         <div class="theme-controls" role="group" aria-label="Farbschema">
           <button type="button" data-theme="system" aria-label="Systemeinstellung verwenden" title="Systemeinstellung" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
           <button type="button" data-theme="light" aria-label="Helles Farbschema" title="Hell" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
           <button type="button" data-theme="dark" aria-label="Dunkles Farbschema" title="Dunkel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg></button>
         </div>
+        </details>
         <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="nav-links" aria-label="Navigation öffnen"><span></span><span></span></button>
       </div>
     </nav>
@@ -461,7 +467,7 @@
       asset: { label: 'React · TypeScript · MongoDB', title: 'Asset Tracker', copy: 'Wie viel ist insgesamt da und wie verteilt es sich? Asset Tracker fasst Aktien, Krypto, Edelmetalle, Immobilien und Bargeld in einer Übersicht zusammen. So lassen sich Gesamtwert und Entwicklung gegenüber dem Kaufwert gemeinsam betrachten.', facts: [['Problem', 'Vermögen ist auf mehrere Stellen verteilt'], ['Technik', 'Next.js, TypeScript, MongoDB'], ['Qualität', 'Vitest, Playwright und belastbare Demo']], links: [['GitHub-Repository', 'https://github.com/gcode-de/Asset-Tracker'], ['Interaktive Demo', 'https://asset-tracker.samuelgesang.de/?demo=true']] },
       sitemap: { label: 'Spring Boot · React · Docker', title: 'SitemapDiff', copy: 'SitemapDiff prüft Websites regelmäßig über ihre Sitemaps und benachrichtigt bei neuen oder entfernten Seiten per E-Mail. So bleiben Änderungen im Blick, ohne Websites ständig selbst zu kontrollieren. Die Unterschiede lassen sich prüfen und als CSV exportieren.', facts: [['Problem', 'Änderungen auf wichtigen Websites gehen leicht unter'], ['Technik', 'React, Spring Boot, MongoDB, Docker'], ['Ablauf', 'Regelmäßige Prüfung, E-Mail-Hinweis und CSV-Export']], links: [['GitHub-Repository', 'https://github.com/gcode-de/SitemapDiff'], ['Live-Demo', 'https://sitemapdiff8.fly.dev/']] },
       fotobox: { label: 'n8n · Human in the Loop · Prüfregeln', title: 'Fotobox-BW Mailassistenz', copy: 'Wiederkehrende Kundenfragen kosten im Fotobox-Alltag Zeit. Die Assistenz zieht den Mailverlauf und Veranstaltungsdaten heran und bereitet passende Antwortvorschläge vor. Bei eindeutigen Angaben entsteht ein Entwurf direkt im Postfach. Ich prüfe ihn und sende selbst.', facts: [['Ablauf', 'Mail, Kalender und Auftragskontext prüfen'], ['Sicherheitsnetz', 'Kein Entwurf bei unklarer Zuordnung oder offenen Angaben'], ['Versand', 'Ich prüfe und sende selbst']], links: [['Fotobox-BW besuchen', 'https://fotobox-bw.de/']] },
-      kompass: { label: 'React · TypeScript · PostgreSQL', title: 'AuftragsKompass', copy: 'Für meine Fotobox-Vermietung entwickle ich eine eigene Auftragsverwaltung. Kunden, Veranstaltungen, verfügbare Boxen und Dokumente gehören zum selben Vorgang. Konfliktprüfungen helfen, Doppelbelegungen zu vermeiden; Angebote und Rechnungen lassen sich direkt am Auftrag erstellen. Die Anwendung läuft im Testbetrieb und wird weiter ausgebaut.', facts: [['Nutzen', 'Weniger Sucharbeit zwischen Kalender, Kontakten und Dokumenten'], ['Technik', 'React, TypeScript, Fastify, PostgreSQL'], ['Stand', 'In Entwicklung und im Testbetrieb; noch kein vollständiger Ersatz der bisherigen Verwaltung']], links: [['GitHub-Repository', 'https://github.com/gcode-de/auftragskompass'], ['Zur Anwendung (Login)', 'https://auftragskompass.samuelgesang.de/']] }
+      kompass: { label: 'React · TypeScript · PostgreSQL', title: 'AuftragsKompass', copy: 'AuftragsKompass ist meine eigene Auftragsverwaltung und im Fotobox-Betrieb bereits produktiv im Einsatz. Kunden, Veranstaltungen, verfügbare Boxen und Dokumente gehören zum selben Vorgang. Konfliktprüfungen helfen, Doppelbelegungen zu vermeiden; Angebote und Rechnungen lassen sich direkt am Auftrag erstellen. Ein Verfügbarkeitskalender und ein IMAP-Postfach für eingehende Kundenmails werden aktuell ergänzt.', facts: [['Nutzen', 'Weniger Sucharbeit zwischen Kalender, Kontakten und Dokumenten'], ['Technik', 'React, TypeScript, Fastify, PostgreSQL'], ['Stand', 'Grundlegende Funktionen im Produktivbetrieb; Verfügbarkeitskalender und IMAP-Postfach im Ausbau']], links: [['GitHub-Repository', 'https://github.com/gcode-de/auftragskompass'], ['Zur Anwendung (Login)', 'https://auftragskompass.samuelgesang.de/']] }
     };
     const projectVisuals = {
       asset: `<svg viewBox="0 0 570 190" role="img" aria-label="Abstrakte Oberfläche für Asset Tracker"><path class="grid-line" d="M30 42H540M30 86H540M30 130H540M30 174H540"/><rect x="30" y="20" width="510" height="147" rx="10" fill="rgba(255,255,255,.06)"/><rect x="49" y="42" width="132" height="13" rx="6" class="node"/><rect x="49" y="76" width="217" height="10" rx="5" fill="rgba(255,255,255,.35)"/><rect x="49" y="105" width="165" height="10" rx="5" fill="rgba(255,255,255,.22)"/><rect x="49" y="134" width="102" height="10" rx="5" fill="rgba(255,255,255,.22)"/><rect x="310" y="62" width="182" height="72" rx="9" fill="rgba(255,255,255,.11)"/><circle cx="338" cy="88" r="10" class="node-soft"/><path class="wire" d="M366 82h96M366 104h64"/><text x="48" y="157" class="label">ASSET OVERVIEW</text></svg>`,
@@ -470,6 +476,8 @@
       kompass: `<svg viewBox="0 0 570 190" role="img" aria-label="Abstrakte Übersicht für AuftragsKompass"><rect x="43" y="25" width="144" height="140" rx="12" fill="rgba(255,255,255,.09)"/><rect x="214" y="25" width="144" height="140" rx="12" fill="rgba(255,255,255,.09)"/><rect x="385" y="25" width="144" height="140" rx="12" fill="rgba(255,255,255,.09)"/><rect x="59" y="48" width="112" height="26" rx="6" class="node-soft"/><rect x="59" y="89" width="92" height="26" rx="6" fill="rgba(255,255,255,.45)"/><rect x="230" y="61" width="112" height="26" rx="6" class="node-warm"/><rect x="230" y="102" width="92" height="26" rx="6" fill="rgba(255,255,255,.45)"/><rect x="401" y="74" width="112" height="26" rx="6" class="node"/><text x="64" y="43" class="label">KUNDEN</text><text x="233" y="43" class="label">TERMINE</text><text x="401" y="43" class="label">DOKUMENTE</text></svg>`
     };
     const themeButtons = document.querySelectorAll('.theme-controls button');
+    const themePicker = document.querySelector('#theme-picker');
+    const themeSummary = themePicker.querySelector('summary');
     let themePreference = 'system';
     const systemTheme = matchMedia('(prefers-color-scheme: dark)');
     function updateTheme() {
@@ -479,10 +487,16 @@
       const dark = theme === 'dark' || (theme === 'system' && systemTheme.matches);
       document.querySelector('meta[name="theme-color"]').content = dark ? '#26382e' : '#e4eadb';
       themeButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.theme === theme));
+      const selectedButton = document.querySelector(`.theme-controls button[data-theme="${theme}"]`);
+      themeSummary.replaceChildren(selectedButton.querySelector('svg').cloneNode(true));
+      themeSummary.setAttribute('aria-label', `Farbschema wählen: ${selectedButton.title}`);
+      themeSummary.title = `Farbschema: ${selectedButton.title}`;
     }
     themeButtons.forEach(button => button.addEventListener('click', () => {
       themePreference = button.dataset.theme;
       updateTheme();
+      themePicker.open = false;
+      themeSummary.focus();
     }));
     systemTheme.addEventListener('change', updateTheme);
     updateTheme();
@@ -499,6 +513,10 @@
     navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
     document.addEventListener('pointerdown', event => {
       if (!navLinks.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+      if (!themePicker.contains(event.target)) themePicker.open = false;
+    });
+    themePicker.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { themePicker.open = false; themeSummary.focus(); }
     });
     const lensButtons = document.querySelectorAll('.lens');
     const lensTitle = document.querySelector('#lens-title');
