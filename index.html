@@ -72,7 +72,11 @@
     .menu-button { display: none; border: 0; background: none; color: var(--ink); padding: 10px; min-width: 44px; min-height: 44px; }
     .menu-button span { display: block; width: 21px; height: 1.5px; margin: 5px auto; background: currentColor; }
     .nav-tools { display: flex; align-items: center; gap: 6px; }
-    .theme-select { min-height: 44px; width: 88px; padding: 7px; color: var(--ink); background: var(--hero); border: 1px solid var(--line); border-radius: 7px; font: inherit; font-size: .8rem; cursor: pointer; }
+    .theme-controls { display: flex; border: 1px solid var(--line); border-radius: 7px; }
+    .theme-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+    .theme-controls button:hover { color: var(--ink); }
+    .theme-controls button[aria-pressed="true"] { background: var(--surface); color: var(--ink); }
+    .theme-controls svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .button {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px;
       padding: 11px 18px; border: 1px solid var(--ink); border-radius: 7px; text-decoration: none;
@@ -204,7 +208,7 @@
     .modal-inner { position: relative; padding: clamp(28px, 5vw, 52px); }
     .modal-close { position: absolute; top: 20px; right: 20px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0 0 2px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: transparent; cursor: pointer; font-size: 1.55rem; line-height: 1; }
     .modal-label { margin: 0 48px 16px 0; color: var(--moss); font-family: ui-monospace, monospace; font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
-    .modal-inner h3 { max-width: 520px; margin: 0 48px 16px 0; font-size: clamp(2.3rem, 6vw, 4.4rem); line-height: .92; letter-spacing: -.07em; }
+    .modal-inner h3 { max-width: 520px; margin: 0 0 16px; font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.02; letter-spacing: -.04em; overflow-wrap: anywhere; }
     .modal-inner p { max-width: 620px; color: var(--muted); font-size: 1.07rem; }
     .project-visual { position: relative; display: grid; place-items: center; min-height: 190px; margin: 26px 0; overflow: hidden; border-radius: 16px; background: var(--deep); }
     .project-visual svg { width: 100%; max-width: 570px; height: 190px; }
@@ -239,7 +243,8 @@
     }
     @media (max-width: 520px) {
       .nav { gap: 8px; }
-      .brand { gap: 6px; font-size: .85rem; }
+      .brand { gap: 6px; font-size: .8rem; }
+      .nav-tools { gap: 3px; }
       .brand-mark { display: none; }
       .shell { width: min(var(--max), calc(100% - 28px)); }
       .hero.shell { padding: 45px 14px 64px; }
@@ -282,9 +287,11 @@
         <a class="button dark" href="#kontakt">Kontakt <span class="button-arrow">↗</span></a>
       </div>
       <div class="nav-tools">
-        <select class="theme-select" id="theme-select" aria-label="Farbschema wählen">
-          <option value="system">System</option><option value="light">Hell</option><option value="dark">Dunkel</option>
-        </select>
+        <div class="theme-controls" role="group" aria-label="Farbschema">
+          <button type="button" data-theme="system" aria-label="Systemeinstellung verwenden" title="Systemeinstellung" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+          <button type="button" data-theme="light" aria-label="Helles Farbschema" title="Hell" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+          <button type="button" data-theme="dark" aria-label="Dunkles Farbschema" title="Dunkel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg></button>
+        </div>
         <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="nav-links" aria-label="Navigation öffnen"><span></span><span></span></button>
       </div>
     </nav>
@@ -334,10 +341,10 @@
           <p class="section-intro">Vermögen überblicken, Website-Änderungen erkennen oder Kundenmails vorbereiten: Hier siehst du, was ich dafür gebaut habe.</p>
         </div>
         <div class="project-grid">
-          <button class="project" data-project="asset"><span class="project-meta">React · TypeScript · MongoDB</span><h3>Asset Tracker</h3><p>Vermögen im Blick behalten, auch wenn es auf mehrere Stellen verteilt ist.</p><span class="open">Projekt ansehen <b>+</b></span></button>
-          <button class="project" data-project="sitemap"><span class="project-meta">Spring Boot · React · Docker</span><h3>SitemapDiff</h3><p>Neue und entfernte Seiten sehen, statt Sitemaps von Hand zu vergleichen.</p><span class="open">Projekt ansehen <b>+</b></span></button>
-          <button class="project" data-project="fotobox"><span class="project-meta">n8n · Human in the Loop · Prüfregeln</span><h3>Fotobox-BW Mailassistenz</h3><p>Kundenmails vorbereiten, ohne automatische Zusagen oder Versand.</p><span class="open">Projekt ansehen <b>+</b></span></button>
-          <button class="project" data-project="board"><span class="project-meta">Next.js · TypeScript · PostgreSQL</span><h3>Feature Request Board</h3><p>Produktideen einreichen, besprechen und nachvollziehbar priorisieren.</p><span class="open">Projekt ansehen <b>+</b></span></button>
+          <button class="project" data-project="asset"><span class="project-meta">React · TypeScript · MongoDB</span><h3>Asset Tracker</h3><p>Das gesamte Vermögen überblicken, ohne mehrere Depots und Konten einzeln durchzugehen.</p><span class="open">Projekt ansehen <b>+</b></span></button>
+          <button class="project" data-project="sitemap"><span class="project-meta">Spring Boot · React · Docker</span><h3>SitemapDiff</h3><p>Websites automatisch überwachen und bei neuen oder entfernten Seiten per E-Mail benachrichtigt werden.</p><span class="open">Projekt ansehen <b>+</b></span></button>
+          <button class="project" data-project="fotobox"><span class="project-meta">n8n · Human in the Loop · Prüfregeln</span><h3>Fotobox-BW Mailassistenz</h3><p>Weniger Zeit für Kundenmails brauchen: Antworten vorschlagen lassen, selbst prüfen und senden.</p><span class="open">Projekt ansehen <b>+</b></span></button>
+          <button class="project" data-project="kompass"><span class="project-meta">React · TypeScript · PostgreSQL</span><h3>AuftragsKompass</h3><p>Kunden, Buchungen und Dokumente an einem Ort verwalten und Doppelbelegungen vermeiden.</p><span class="open">Projekt ansehen <b>+</b></span></button>
         </div>
         <div class="projects-more">
           <p><strong>Weitere Projekte auf GitHub.</strong><br>Kleine Tools, Lernprojekte und technische Experimente, an denen ich arbeite.</p>
@@ -451,27 +458,32 @@
       }
     };
     const projects = {
-      asset: { label: 'React · TypeScript · MongoDB', title: 'Asset Tracker', copy: 'Ein Portfolio-Tracker für Menschen, deren Vermögen auf Broker, Wallets, Edelmetalle, Immobilien und Konten verteilt ist. Eine Oberfläche bringt Werte, Verteilung und Entwicklung zusammen.', facts: [['Problem', 'Vermögen ist auf mehrere Stellen verteilt'], ['Technik', 'Next.js, TypeScript, MongoDB'], ['Qualität', 'Vitest, Playwright und belastbare Demo']], links: [['GitHub-Repository', 'https://github.com/gcode-de/Asset-Tracker'], ['Interaktive Demo', 'https://asset-tracker.samuelgesang.de/?demo=true']] },
-      sitemap: { label: 'Spring Boot · React · Docker', title: 'SitemapDiff', copy: 'SitemapDiff beobachtet Websites über ihre Sitemaps und macht neue oder entfernte Seiten sichtbar. So müssen Teams Veränderungen nicht zwischen langen URL-Listen suchen.', facts: [['Problem', 'Änderungen auf wichtigen Websites gehen leicht unter'], ['Technik', 'React, Spring Boot, MongoDB, Docker'], ['Ablauf', 'Manuelle oder geplante Crawls, Diff und CSV-Export']], links: [['GitHub-Repository', 'https://github.com/gcode-de/SitemapDiff'], ['Live-Demo', 'https://sitemapdiff8.fly.dev/']] },
-      fotobox: { label: 'n8n · Human in the Loop · Prüfregeln', title: 'Fotobox-BW Mailassistenz', copy: 'Neue Kundenmails und anstehende Veranstaltungen werden geprüft. Nur wenn Empfänger und Angaben eindeutig sind, entsteht ein Entwurf im Mailpostfach. Ich prüfe ihn und sende selbst.', facts: [['Ablauf', 'Mail, Kalender und Auftragskontext prüfen'], ['Sicherheitsnetz', 'Kein Entwurf bei unklarer Zuordnung oder offenen Angaben'], ['Versand', 'Ich prüfe und sende selbst']], links: [['Fotobox-BW besuchen', 'https://fotobox-bw.de/']] },
-      board: { label: 'Next.js · TypeScript · PostgreSQL', title: 'Feature Request Board', copy: 'Ein internes Board, damit Produktideen nicht in Chats und E-Mails hängen bleiben. Mitarbeiter reichen Ideen ein, besprechen sie und verfolgen Entscheidungen später nach.', facts: [['Ablauf', 'Einreichen, kommentieren, priorisieren'], ['Rechte', 'Mitarbeiter, Product Owner und Administratoren'], ['Nachvollziehbarkeit', 'Status- und Prioritätsänderungen im Audit Log']], links: [['GitHub-Repository', 'https://github.com/gcode-de/internal-feature-request-board']] }
+      asset: { label: 'React · TypeScript · MongoDB', title: 'Asset Tracker', copy: 'Wie viel ist insgesamt da und wie verteilt es sich? Asset Tracker fasst Aktien, Krypto, Edelmetalle, Immobilien und Bargeld in einer Übersicht zusammen. So lassen sich Gesamtwert und Entwicklung gegenüber dem Kaufwert gemeinsam betrachten.', facts: [['Problem', 'Vermögen ist auf mehrere Stellen verteilt'], ['Technik', 'Next.js, TypeScript, MongoDB'], ['Qualität', 'Vitest, Playwright und belastbare Demo']], links: [['GitHub-Repository', 'https://github.com/gcode-de/Asset-Tracker'], ['Interaktive Demo', 'https://asset-tracker.samuelgesang.de/?demo=true']] },
+      sitemap: { label: 'Spring Boot · React · Docker', title: 'SitemapDiff', copy: 'SitemapDiff prüft Websites regelmäßig über ihre Sitemaps und benachrichtigt bei neuen oder entfernten Seiten per E-Mail. So bleiben Änderungen im Blick, ohne Websites ständig selbst zu kontrollieren. Die Unterschiede lassen sich prüfen und als CSV exportieren.', facts: [['Problem', 'Änderungen auf wichtigen Websites gehen leicht unter'], ['Technik', 'React, Spring Boot, MongoDB, Docker'], ['Ablauf', 'Regelmäßige Prüfung, E-Mail-Hinweis und CSV-Export']], links: [['GitHub-Repository', 'https://github.com/gcode-de/SitemapDiff'], ['Live-Demo', 'https://sitemapdiff8.fly.dev/']] },
+      fotobox: { label: 'n8n · Human in the Loop · Prüfregeln', title: 'Fotobox-BW Mailassistenz', copy: 'Wiederkehrende Kundenfragen kosten im Fotobox-Alltag Zeit. Die Assistenz zieht den Mailverlauf und Veranstaltungsdaten heran und bereitet passende Antwortvorschläge vor. Bei eindeutigen Angaben entsteht ein Entwurf direkt im Postfach. Ich prüfe ihn und sende selbst.', facts: [['Ablauf', 'Mail, Kalender und Auftragskontext prüfen'], ['Sicherheitsnetz', 'Kein Entwurf bei unklarer Zuordnung oder offenen Angaben'], ['Versand', 'Ich prüfe und sende selbst']], links: [['Fotobox-BW besuchen', 'https://fotobox-bw.de/']] },
+      kompass: { label: 'React · TypeScript · PostgreSQL', title: 'AuftragsKompass', copy: 'Für meine Fotobox-Vermietung entwickle ich eine eigene Auftragsverwaltung. Kunden, Veranstaltungen, verfügbare Boxen und Dokumente gehören zum selben Vorgang. Konfliktprüfungen helfen, Doppelbelegungen zu vermeiden; Angebote und Rechnungen lassen sich direkt am Auftrag erstellen. Die Anwendung läuft im Testbetrieb und wird weiter ausgebaut.', facts: [['Nutzen', 'Weniger Sucharbeit zwischen Kalender, Kontakten und Dokumenten'], ['Technik', 'React, TypeScript, Fastify, PostgreSQL'], ['Stand', 'In Entwicklung und im Testbetrieb; noch kein vollständiger Ersatz der bisherigen Verwaltung']], links: [['GitHub-Repository', 'https://github.com/gcode-de/auftragskompass'], ['Zur Anwendung (Login)', 'https://auftragskompass.samuelgesang.de/']] }
     };
     const projectVisuals = {
       asset: `<svg viewBox="0 0 570 190" role="img" aria-label="Abstrakte Oberfläche für Asset Tracker"><path class="grid-line" d="M30 42H540M30 86H540M30 130H540M30 174H540"/><rect x="30" y="20" width="510" height="147" rx="10" fill="rgba(255,255,255,.06)"/><rect x="49" y="42" width="132" height="13" rx="6" class="node"/><rect x="49" y="76" width="217" height="10" rx="5" fill="rgba(255,255,255,.35)"/><rect x="49" y="105" width="165" height="10" rx="5" fill="rgba(255,255,255,.22)"/><rect x="49" y="134" width="102" height="10" rx="5" fill="rgba(255,255,255,.22)"/><rect x="310" y="62" width="182" height="72" rx="9" fill="rgba(255,255,255,.11)"/><circle cx="338" cy="88" r="10" class="node-soft"/><path class="wire" d="M366 82h96M366 104h64"/><text x="48" y="157" class="label">ASSET OVERVIEW</text></svg>`,
       sitemap: `<svg viewBox="0 0 570 190" role="img" aria-label="Abstrakte Sitemap-Grafik"><path class="wire" d="M285 42V68M285 68H160M285 68H410M160 68v25M410 68v25M160 114v30M410 114v30M93 144h134M343 144h134"/><circle cx="285" cy="35" r="14" class="node"/><circle cx="160" cy="105" r="13" class="node-soft"/><circle cx="410" cy="105" r="13" class="node-warm"/><circle cx="93" cy="151" r="10" fill="rgba(255,255,255,.7)"/><circle cx="160" cy="151" r="10" fill="rgba(255,255,255,.7)"/><circle cx="227" cy="151" r="10" fill="rgba(255,255,255,.7)"/><circle cx="343" cy="151" r="10" fill="rgba(255,255,255,.7)"/><circle cx="410" cy="151" r="10" fill="rgba(255,255,255,.7)"/><circle cx="477" cy="151" r="10" fill="rgba(255,255,255,.7)"/><text x="258" y="19" class="label">COMPARE</text><text x="126" y="90" class="label">ALT</text><text x="376" y="90" class="label">NEU</text></svg>`,
       fotobox: `<svg viewBox="0 0 570 190" role="img" aria-label="Abstrakter Ablauf für die Fotobox-BW Mailassistenz"><path class="wire" d="M92 95h82m40 0h82m40 0h82"/><rect x="42" y="65" width="92" height="60" rx="11" class="node-soft"/><rect x="174" y="65" width="92" height="60" rx="11" class="node"/><rect x="306" y="65" width="92" height="60" rx="11" class="node-warm"/><rect x="438" y="65" width="92" height="60" rx="11" fill="rgba(255,255,255,.75)"/><text x="62" y="100" fill="#171716" class="label">MAIL</text><text x="191" y="100" fill="#171716" class="label">PRÜFEN</text><text x="325" y="100" fill="#171716" class="label">ENTWURF</text><text x="458" y="100" fill="#171716" class="label">PRÜFUNG</text><text x="142" y="54" class="label">KEIN AUTOVERSAND</text></svg>`,
-      board: `<svg viewBox="0 0 570 190" role="img" aria-label="Abstraktes Board für Produktideen"><rect x="43" y="25" width="144" height="140" rx="12" fill="rgba(255,255,255,.09)"/><rect x="214" y="25" width="144" height="140" rx="12" fill="rgba(255,255,255,.09)"/><rect x="385" y="25" width="144" height="140" rx="12" fill="rgba(255,255,255,.09)"/><rect x="59" y="48" width="112" height="26" rx="6" class="node-soft"/><rect x="59" y="89" width="92" height="26" rx="6" fill="rgba(255,255,255,.45)"/><rect x="230" y="61" width="112" height="26" rx="6" class="node-warm"/><rect x="230" y="102" width="92" height="26" rx="6" fill="rgba(255,255,255,.45)"/><rect x="401" y="74" width="112" height="26" rx="6" class="node"/><text x="64" y="43" class="label">IDEEN</text><text x="233" y="43" class="label">PRÜFEN</text><text x="401" y="43" class="label">PRIORITÄT</text></svg>`
+      kompass: `<svg viewBox="0 0 570 190" role="img" aria-label="Abstrakte Übersicht für AuftragsKompass"><rect x="43" y="25" width="144" height="140" rx="12" fill="rgba(255,255,255,.09)"/><rect x="214" y="25" width="144" height="140" rx="12" fill="rgba(255,255,255,.09)"/><rect x="385" y="25" width="144" height="140" rx="12" fill="rgba(255,255,255,.09)"/><rect x="59" y="48" width="112" height="26" rx="6" class="node-soft"/><rect x="59" y="89" width="92" height="26" rx="6" fill="rgba(255,255,255,.45)"/><rect x="230" y="61" width="112" height="26" rx="6" class="node-warm"/><rect x="230" y="102" width="92" height="26" rx="6" fill="rgba(255,255,255,.45)"/><rect x="401" y="74" width="112" height="26" rx="6" class="node"/><text x="64" y="43" class="label">KUNDEN</text><text x="233" y="43" class="label">TERMINE</text><text x="401" y="43" class="label">DOKUMENTE</text></svg>`
     };
-    const themeSelect = document.querySelector('#theme-select');
+    const themeButtons = document.querySelectorAll('.theme-controls button');
+    let themePreference = 'system';
     const systemTheme = matchMedia('(prefers-color-scheme: dark)');
     function updateTheme() {
-      const theme = themeSelect.value;
+      const theme = themePreference;
       if (theme === 'system') delete document.documentElement.dataset.theme;
       else document.documentElement.dataset.theme = theme;
       const dark = theme === 'dark' || (theme === 'system' && systemTheme.matches);
       document.querySelector('meta[name="theme-color"]').content = dark ? '#26382e' : '#e4eadb';
+      themeButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.theme === theme));
     }
-    themeSelect.addEventListener('change', updateTheme);
+    themeButtons.forEach(button => button.addEventListener('click', () => {
+      themePreference = button.dataset.theme;
+      updateTheme();
+    }));
     systemTheme.addEventListener('change', updateTheme);
     updateTheme();
     const header = document.querySelector('.site-header');
