@@ -480,7 +480,14 @@
     const menuButton = document.querySelector('#menu-button');
     const navLinks = document.querySelector('#nav-links');
     menuButton.addEventListener('click', () => { const open = navLinks.classList.toggle('open'); menuButton.setAttribute('aria-expanded', open); });
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navLinks.classList.remove('open'); menuButton.setAttribute('aria-expanded', 'false'); }));
+    function closeMenu() {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    document.addEventListener('pointerdown', event => {
+      if (!navLinks.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+    });
     const lensButtons = document.querySelectorAll('.lens');
     const lensTitle = document.querySelector('#lens-title');
     const lensText = document.querySelector('#lens-text');
